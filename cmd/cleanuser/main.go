@@ -204,9 +204,10 @@ func parseCsv(file string) map[uint64][]int {
 	ticketIdIdx := -1
 
 	for i, h := range header {
-		if h == "guild_id" {
+		switch h {
+		case "guild_id":
 			guildIdIdx = i
-		} else if h == "ticket_id" || h == "id" {
+		case "ticket_id", "id":
 			ticketIdIdx = i
 		}
 	}

@@ -7,7 +7,6 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/TicketsBot-cloud/logarchiver/pkg/repository/model"
 	"github.com/klauspost/compress/zstd"
 	"github.com/minio/minio-go/v7"
 )
@@ -15,7 +14,6 @@ import (
 type S3Client struct {
 	client     *minio.Client
 	bucketName string
-	bucket     model.Bucket
 }
 
 func NewS3Client(client *minio.Client, bucketName string) *S3Client {
@@ -37,7 +35,7 @@ func (c *S3Client) GetTicket(ctx context.Context, guildId uint64, ticketId int) 
 		}
 	}
 
-	defer object.Close()
+	defer func() { _ = object.Close() }()
 
 	// GetObject is lazy, so a missing key only surfaces on the first read
 	var buff bytes.Buffer

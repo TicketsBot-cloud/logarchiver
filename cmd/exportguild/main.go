@@ -118,7 +118,9 @@ func main() {
 		panic(fmt.Sprintf("could not zip files: %v", err))
 	}
 
-	os.RemoveAll(exportDir)
+	if err := os.RemoveAll(exportDir); err != nil {
+		fmt.Printf("Warning: could not remove plaintext export directory %s: %v\n", exportDir, err)
+	}
 	fmt.Printf("Done! Export saved to %s\n", zipPath)
 }
 
@@ -267,10 +269,4 @@ func exportTicket(id int, client *s3client.S3Client, exportDir string) int {
 	}
 
 	return 1
-}
-
-func must(err error) {
-	if err != nil {
-		panic(err)
-	}
 }

@@ -16,11 +16,11 @@ type (
 	}
 
 	RemoveOperation struct {
-		Status  Status                   `json:"status"`
-		Removed *collections.Set[string] `json:"removed"` // Object names
-		Failed  *collections.Set[string] `json:"failed"`  // Object names
-		Errors      map[string]string `json:"errors"`
-		LastUpdated time.Time         `json:"-"`
+		Status      Status                   `json:"status"`
+		Removed     *collections.Set[string] `json:"removed"` // Object names
+		Failed      *collections.Set[string] `json:"failed"`  // Object names
+		Errors      map[string]string        `json:"errors"`
+		LastUpdated time.Time                `json:"-"`
 	}
 
 	Status string

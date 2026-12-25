@@ -135,7 +135,9 @@ func main() {
 		panic(fmt.Sprintf("could not zip files: %v", err))
 	}
 
-	os.RemoveAll(exportDir)
+	if err := os.RemoveAll(exportDir); err != nil {
+		fmt.Printf("Warning: could not remove plaintext export directory %s: %v\n", exportDir, err)
+	}
 	fmt.Printf("Done! Export saved to exports/user/%d.zip\n", *userId)
 }
 

@@ -6,7 +6,7 @@ go 1.26.0
 
 require (
 	github.com/TicketsBot-cloud/common v0.0.0-20261125211506-1dc1b3403cad
-	github.com/TicketsBot-cloud/database v0.0.0-20261125210836-e9dee689b8ff
+	github.com/TicketsBot-cloud/database v0.0.0-20261222104221-58c58edc1f87
 	github.com/TicketsBot-cloud/gdl v0.0.0-20261218210438-3c1e1709bab9
 	github.com/TicketsBot/common v0.0.0-20241117150316-ff54c97b45c1
 	github.com/caarlos0/env v3.5.0+incompatible
@@ -15,9 +15,9 @@ require (
 	github.com/gin-gonic/gin v1.8.1
 	github.com/google/uuid v1.6.0
 	github.com/jackc/pgx/v4 v4.18.3
-	github.com/jackc/pgx/v5 v5.9.1
+	github.com/jackc/pgx/v5 v5.9.2
 	github.com/joho/godotenv v1.5.1
-	github.com/klauspost/compress v1.18.5
+	github.com/klauspost/compress v1.20.2
 	github.com/minio/minio-go/v7 v7.0.99
 	go.uber.org/zap v1.28.0
 	golang.org/x/sync v0.25.0
@@ -39,7 +39,6 @@ require (
 	github.com/jackc/pgproto3/v2 v2.3.3 // indirect
 	github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761 // indirect
 	github.com/jackc/pgtype v1.14.4 // indirect
-	github.com/jackc/pgx v3.6.2+incompatible // indirect
 	github.com/jackc/puddle v1.3.0 // indirect
 	github.com/jackc/puddle/v2 v2.2.2 // indirect
 	github.com/json-iterator/go v1.1.12 // indirect
@@ -53,7 +52,6 @@ require (
 	github.com/modern-go/reflect2 v1.0.2 // indirect
 	github.com/pelletier/go-toml/v2 v2.0.5 // indirect
 	github.com/philhofer/fwd v1.2.0 // indirect
-	github.com/pkg/errors v0.9.1 // indirect
 	github.com/rs/xid v1.6.0 // indirect
 	github.com/tinylib/msgp v1.6.3 // indirect
 	github.com/ugorji/go/codec v1.2.7 // indirect
@@ -61,8 +59,8 @@ require (
 	go.opentelemetry.io/otel/trace v1.10.0 // indirect
 	go.uber.org/multierr v1.11.0 // indirect
 	go.yaml.in/yaml/v3 v3.0.4 // indirect
-	golang.org/x/crypto v0.59.0 // indirect
-	golang.org/x/net v0.62.0 // indirect
+	golang.org/x/crypto v0.60.0 // indirect
+	golang.org/x/net v0.64.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect
 	golang.org/x/text v0.44.0 // indirect
 	google.golang.org/protobuf v1.29.1 // indirect

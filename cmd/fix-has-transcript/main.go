@@ -141,7 +141,7 @@ func main() {
 		lastDispatched = guildId
 	}
 
-	group.Wait()
+	_ = group.Wait()
 
 	verb := "fixed"
 	if *dryRun {

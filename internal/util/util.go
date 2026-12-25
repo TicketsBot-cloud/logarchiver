@@ -13,12 +13,18 @@ func ZipFiles(source, target string) error {
 		return err
 	}
 
-	defer zipFile.Close()
+	if err := writeZip(zipFile, source); err != nil {
+		_ = zipFile.Close()
+		return err
+	}
 
-	zipWriter := zip.NewWriter(zipFile)
-	defer zipWriter.Close()
+	return zipFile.Close()
+}
 
-	err = filepath.Walk(source, func(path string, info os.FileInfo, err error) error {
+func writeZip(out io.Writer, source string) error {
+	zipWriter := zip.NewWriter(out)
+
+	err := filepath.Walk(source, func(path string, info os.FileInfo, err error) error {
 		if err != nil {
 			return err
 		}
@@ -36,7 +42,7 @@ func ZipFiles(source, target string) error {
 		if err != nil {
 			return err
 		}
-		defer file.Close()
+		defer func() { _ = file.Close() }()
 
 		w, err := zipWriter.Create(relPath)
 		if err != nil {
@@ -45,6 +51,9 @@ func ZipFiles(source, target string) error {
 		_, err = io.Copy(w, file)
 		return err
 	})
+	if err != nil {
+		return err
+	}
 
-	return err
+	return zipWriter.Close()
 }

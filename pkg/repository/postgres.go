@@ -34,7 +34,7 @@ func (p *PostgresStore) Tx(ctx context.Context, f func(Repositories) error) erro
 		return err
 	}
 
-	defer tx.Rollback(ctx)
+	defer func() { _ = tx.Rollback(ctx) }()
 
 	if err := f(newPostgresRepositories(tx)); err != nil {
 		return err
